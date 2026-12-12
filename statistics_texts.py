@@ -30,11 +30,12 @@ def word_frequency_counter(text): # Supporting the stats
     return frequency_reader
 
 # Returns the total number of characters in a text string
+# Ignores the line break and does not count as a character as they are not part of the actual text.
 def character_count(text):
     text_count = 0
-
     for text_count_loop in text:
-        text_count += 1
+        if text_count_loop != "\n":
+            text_count += 1
     return text_count
 
 # Same as character_count but excluding spaces as the name implies
