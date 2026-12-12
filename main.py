@@ -3,6 +3,7 @@
 
 from test_texts import TEST_TEXT_1, TEST_TEXT_2, TEST_TEXT_3
 import statistics_texts
+import text_files
 
 # This function calculates the statistics, and prints the results to the next function below; report_print
 def analyze(text):
@@ -44,7 +45,8 @@ def menu_selection():
         "1": "Test paragraph 1",
         "2": "Test paragraph 2",
         "3": "Test paragraph 3",
-        "4": "Write your own paragraph."
+        "4": "Write your own paragraph.",
+        "5": "Read text from a file",
     }
 
     while True:
@@ -79,7 +81,11 @@ def menu_selection():
                     print("Sentence is required.")
                     continue
                 break
+        elif choice == "5":
+            name_file = input("Enter the file name to read: ")
+            text = text_files.read_text_file(name_file)
         return text
+
 
 # With the call analyze(), it runs the program
 def main():
