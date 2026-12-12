@@ -4,6 +4,7 @@
 from test_texts import TEST_TEXT_1, TEST_TEXT_2, TEST_TEXT_3
 import statistics_texts
 
+# This function calculates the statistics, and prints the results to the next function below; report_print
 def analyze(text):
     frequency_reader = statistics_texts.word_frequency_counter(text)
     text_count = statistics_texts.character_count(text)
@@ -28,6 +29,7 @@ def analyze(text):
 
     report_print(statistics_print)
 
+# Takes the statistics dictionary and prints the results
 def report_print(statistics_print):
     print("----- This is your statistics -----\n\n") 
 
@@ -36,6 +38,7 @@ def report_print(statistics_print):
 
     print("\n\n-------------------------")
 
+# As the name implies, it shows the user the menu asks the user for its input
 def menu_selection():
     menu = {
         "1": "Test paragraph 1",
@@ -78,6 +81,7 @@ def menu_selection():
                 break
         return text
 
+# With the call analyze(), it runs the program
 def main():
     text = menu_selection()
     if text:
