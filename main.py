@@ -32,12 +32,12 @@ def analyze(text):
 
 # Takes the statistics dictionary and prints the results
 def report_print(statistics_print):
-    print("----- This is your statistics -----\n\n") 
+    print("\n\n----- This is your statistics -----\n\n") 
 
     for statistics_name_key, statistics_value in statistics_print.items():
         print(f"{statistics_name_key}: {statistics_value}")
 
-    print("\n\n-------------------------")
+    print("\n\n-------------------------\n\n")
 
 # As the name implies, it shows the user the menu asks the user for its input
 def menu_selection():
@@ -84,6 +84,8 @@ def menu_selection():
         elif choice == "5":
             name_file = input("Enter the file name to read: ")
             text = text_files.read_text_file(name_file)
+            print("\n\nText from file is: \n\n")
+            print(text)
         return text
 
 
