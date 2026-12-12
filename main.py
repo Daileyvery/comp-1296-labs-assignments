@@ -12,7 +12,7 @@ def analyze(text):
     text_space = statistics_texts.character_count_spaceless(text)
     text_letters_only = statistics_texts.letter_counter(text)
     vowel_count = statistics_texts.vowel_counter(text)
-    word_count = statistics_texts.total_word_counter(frequency_reader)
+    word_count = statistics_texts.total_word_counter(text)
     space_percentage = statistics_texts.space_count_statistics(text)
     highest_word, highest_count = statistics_texts.common_word_counter(frequency_reader)
     highest_count_variable = statistics_texts.common_word(highest_word, highest_count)
