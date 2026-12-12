@@ -69,12 +69,9 @@ def common_word_counter(frequency_reader):
             highest_count = dictionary_count
     return highest_word, highest_count
 
-# Returns the total number of recognized words
-def total_word_counter(frequency_reader):
-    word_count = 0
-    for dictionary_word, dictionary_count in frequency_reader.items():
-        word_count += dictionary_count
-    return word_count
+# Returns the total number of words, including numeric entries
+def total_word_counter(text):
+    return len(text.split())
 
 # Returns the percentage of characters that are spaces in a text string
 def space_count_statistics(text):
