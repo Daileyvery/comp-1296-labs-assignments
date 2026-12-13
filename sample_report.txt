@@ -1,6 +1,7 @@
 
 
 ----- This is your statistics -----
+
 Character count: 69
 Character count without space: 57
 Character count letters only: 54
@@ -9,4 +10,6 @@ Counting words: 15
 Space percentage is: 17.4%
 Unique Words: 9
 Common words: Most common word is == a ==, and used 3 times
+
 -------------------------
+

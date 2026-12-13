@@ -1,0 +1,5 @@
+sample.txt: 15 words
+sample.txt: 15 words
+sample.txt: 15 words
+sample.txt: 15 words
+sample.txt: 15 words

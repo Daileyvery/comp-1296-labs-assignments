@@ -33,12 +33,12 @@ def analyze(text):
 
 # Takes the statistics dictionary and prints the results
 def report_print(statistics_print):
-    report_line = ["\n\n----- This is your statistics -----\n\n"]
+    report_line = ["\n\n----- This is your statistics -----\n"]
 
     for statistics_name_key, statistics_value in statistics_print.items():
         report_line.append(f"{statistics_name_key}: {statistics_value}")
 
-    report_line.append("\n\n-------------------------\n\n")
+    report_line.append("\n-------------------------\n")
     return report_line
 
 # As the name implies, it shows the user the menu asks the user for its input
@@ -108,7 +108,8 @@ def main():
             report_file_name = file_name.replace(".txt", "_report.txt")
             text_files.report_save(report_file_name, report_line)
             print(f"Report has been saved to {report_file_name}.")
-
+            word_count = statistics_texts.total_word_counter(text)
+            text_files.history_save(file_name, word_count)
 
 if __name__ == "__main__":
     main()
