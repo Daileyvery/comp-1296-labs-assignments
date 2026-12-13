@@ -43,6 +43,8 @@ def report_print(statistics_print):
 
 # As the name implies, it shows the user the menu asks the user for its input
 def menu_selection():
+    file_name = None
+
     menu = {
         "1": "Test paragraph 1",
         "2": "Test paragraph 2",
@@ -60,7 +62,7 @@ def menu_selection():
         if choice.lower() == "exit":
             print("Have a good day.")
             print("Thank you")
-            return None
+            return None, None
 
         if choice not in menu:
             print("------------------------")
@@ -84,16 +86,18 @@ def menu_selection():
                     continue
                 break
         elif choice == "5":
-            name_file = input("Enter the file name to read: ")
-            text = text_files.read_text_file(name_file)
+            file_name = input("Enter the file name to read: ")
+            text = text_files.read_text_file(file_name)
             print("\n\nText from file is: \n\n")
             print(text)
-        return text
+
+        
+        return text, file_name
 
 
 # With the call analyze(), it runs the program
 def main():
-    text = menu_selection()
+    text, file_name = menu_selection()
     if text:
         report_line = analyze(text)
         for line in report_line:
