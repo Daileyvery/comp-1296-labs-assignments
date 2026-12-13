@@ -28,16 +28,18 @@ def analyze(text):
         "Common words": highest_count_variable, # // :REVISED
     } 
 
-    report_print(statistics_print)
+    report_line = report_print(statistics_print)
+    return report_line
 
 # Takes the statistics dictionary and prints the results
 def report_print(statistics_print):
-    print("\n\n----- This is your statistics -----\n\n") 
+    report_line = ["----- This is your statistics -----"]
 
     for statistics_name_key, statistics_value in statistics_print.items():
-        print(f"{statistics_name_key}: {statistics_value}")
+        report_line.append(f"{statistics_name_key}: {statistics_value}")
 
-    print("\n\n-------------------------\n\n")
+    report_line.append("-------------------------")
+    return report_line
 
 # As the name implies, it shows the user the menu asks the user for its input
 def menu_selection():
@@ -93,7 +95,9 @@ def menu_selection():
 def main():
     text = menu_selection()
     if text:
-        analyze(text)
+        report_line = analyze(text)
+        for line in report_line:
+            print(line)
 
 if __name__ == "__main__":
     main()
