@@ -33,12 +33,12 @@ def analyze(text):
 
 # Takes the statistics dictionary and prints the results
 def report_print(statistics_print):
-    report_line = ["----- This is your statistics -----"]
+    report_line = ["\n\n----- This is your statistics -----\n\n"]
 
     for statistics_name_key, statistics_value in statistics_print.items():
         report_line.append(f"{statistics_name_key}: {statistics_value}")
 
-    report_line.append("-------------------------")
+    report_line.append("\n\n-------------------------\n\n")
     return report_line
 
 # As the name implies, it shows the user the menu asks the user for its input
@@ -57,18 +57,19 @@ def menu_selection():
         print("Text Stats")
         for key, label in menu.items():
             print(f"{key}. {label}")
-        choice = input("Choose an option: \n Type Exit if you want to exit.\n").strip()
+        
+        choice = input("Type Exit if you want to exit.\nChoose an option: ").strip()
 
         if choice.lower() == "exit":
-            print("Have a good day.")
+            print("\n\nHave a good day.")
             print("Thank you")
             return None, None
 
         if choice not in menu:
-            print("------------------------")
+            print("\n\n------------------------")
             print("Invalid.")
             print("It is not in the menu.")
-            print("------------------------")
+            print("------------------------\n\n")
             continue
 
         if choice == "1":
@@ -102,6 +103,12 @@ def main():
         report_line = analyze(text)
         for line in report_line:
             print(line)
+
+        if file_name:
+            report_file_name = file_name.replace(".txt", "_report.txt")
+            text_files.report_save(report_file_name, report_line)
+            print(f"Report has been saved to {report_file_name}.")
+
 
 if __name__ == "__main__":
     main()
